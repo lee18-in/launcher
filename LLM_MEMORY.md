@@ -5,10 +5,10 @@
 ## A. 目前狀態(每次交接必更新)
 
 - 目前階段: **[build]** 建置階段
-- 最後更新: 2026-12-03 14:52 / 當時階段: build
-- 交接基準 commit: 9be0628 [maintain] 依 §2.1 記錄使用者簽結並更新交接基準
+- 最後更新: 2026-12-03 15:05 / 當時階段: build
+- 交接基準 commit: 78ac838 [build] 依 user 裁示 1A 修正入口檔自動執行文件以符合 run.cmd
 - 進行中任務: 修復 Windows 批次檔相容性，支援多語言啟動
-- 阻塞點: Python 虛擬環境跨平台檢查還沒做；待審（基準 `9be0628..HEAD`）：11-23 補建 `COMPONENT_MAP.md`＋12-03 14:52 依 1A 修文件。
+- 阻塞點: Python 虛擬環境跨平台檢查還沒做（待審已於 2026-12-03 15:05 審結）。
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 草稿 | 已定案)
 
 ### B1. 架構決策(已定案後鎖定,建置/維運階段不得改)
@@ -40,6 +40,13 @@
 - [ ] 快捷鍵/快速訪問（例如 `launcher project-name` 直接跳過菜單）
 
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
+
+### 2026-12-03 15:05 [build] Claude Code
+
+- 完成了什麼: new session（`/clear` 後）審〈阻塞點〉`9be0628..78ac838`**通過**：11-23 補建 `COMPONENT_MAP.md`（Polyglot、LF、`:windows_start` 前純 ASCII、`goto` 迴圈禁 `call :label`）與 12-03 依 1A 改文件皆合 `run.cmd`——自動執行僅 `main.py`→`mani.py`→單檔，`app.py` 只置頂（Bash 102–126、Batch 192–216 行）；`README.md` 無殘留「app.py 自動」；`AGENTS.md`／`pre-commit` 與母倉一致。覆寫交接基準。
+- 驗證方式: `git diff 9be0628..HEAD`；`grep -n 'app.py\|mani.py'`；`file run.cmd`＝ASCII、CR 0、`:windows_start` 前非 ASCII 0；`cmp` 母倉。未實跑 `run.cmd`。
+- 下一個 agent 該做什麼: B2 第 1 項 Python 虛擬環境跨平台檢查（預檢 `.venv` 與當前 OS 相容）。
+- 地雷警告: 無。
 
 ### 2026-12-03 14:52 [build] Claude Code
 
