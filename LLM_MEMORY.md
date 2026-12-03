@@ -5,10 +5,10 @@
 ## A. 目前狀態(每次交接必更新)
 
 - 目前階段: **[build]** 建置階段
-- 最後更新: 2026-11-30 15:37 / 當時階段: build
+- 最後更新: 2026-12-03 14:44 / 當時階段: build
 - 交接基準 commit: 9be0628 [maintain] 依 §2.1 記錄使用者簽結並更新交接基準
 - 進行中任務: 修復 Windows 批次檔相容性，支援多語言啟動
-- 阻塞點: Python 虛擬環境跨平台檢查還沒做（v12／v13 已於 2026-11-18 19:39 由使用者簽結）；2026-11-23 17:00 待審下壓（基準 `9be0628..f06eec4`）：核對補建 `COMPONENT_MAP.md` 完整收錄 Polyglot 契約與兩項 `cmd.exe` 地雷。
+- 阻塞點: Python 虛擬環境跨平台檢查還沒做；2026-11-23 17:00 待審（基準 `9be0628..f06eec4`）補建 `COMPONENT_MAP.md` 於 2026-12-03 14:44 審閱**不通過**（入口檔優先級與 `run.cmd` 不符），待 user 裁示修法。
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 草稿 | 已定案)
 
 ### B1. 架構決策(已定案後鎖定,建置/維運階段不得改)
@@ -40,6 +40,13 @@
 - [ ] 快捷鍵/快速訪問（例如 `launcher project-name` 直接跳過菜單）
 
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
+
+### 2026-12-03 14:44 [build] Claude Code
+
+- 完成了什麼: new session 審〈阻塞點〉`9be0628..f06eec4`（補建 `COMPONENT_MAP.md`）**不通過**：Polyglot 契約、LF、`:windows_start` 前純 ASCII、`goto` 迴圈禁 `call :label` 皆正確；但〈入口檔優先級〉寫 `main.py > app.py > mani.py` 且自動執行，`run.cmd` 實際只自動跑 `main.py`→`mani.py`，`app.py` 僅排選單第 2（Bash 117–120、Batch 209–216 行）；`README.md` 17、110–118 行同錯。依 §2.1 不自修，守原基準。
+- 驗證方式: `file run.cmd`＝ASCII、CR 數 0；`grep -n` 對照入口邏輯。
+- 下一個 agent 該做什麼: 等 user 裁示：A 改文件照實寫，或 B 改 `run.cmd` 讓 `app.py` 也自動執行；修後交 new session 審。
+- 地雷警告: 本 session 設 `core.hooksPath=scripts/hooks`（原空）並 `chmod +x`。
 
 ### 2026-11-30 15:37 [build] Claude Code (Opus 5.5)
 
