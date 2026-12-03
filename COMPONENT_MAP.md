@@ -22,7 +22,8 @@ launcher/
 ```
 
 - **專案偵測規則**：掃描 `launcher/` 的上層目錄，僅列出同時含 `.venv/` 或 `venv/` 且至少有 1 個 `.py` 檔之資料夾。
-- **入口檔優先級**：`main.py` > `app.py` > `mani.py` > 其他 `.py`（單檔直接執行、命中優先檔自動執行、多檔顯示選單）。
+- **入口檔自動執行**：依序 `main.py` → `mani.py` → 僅 1 個 `.py`，命中即自動執行；否則顯示選單。`app.py` **不**自動執行（`run.cmd` Bash 段 `if main.py elif mani.py`、Batch 段 `goto run_file` 同邏輯）。
+- **選單排序**：`app.py` 置頂（`main.py` 存在時已自動執行、不進選單），其餘 `.py`依目錄列舉序。
 - **虛擬環境路徑**：Windows `.venv\Scripts\python.exe`、Unix `.venv/bin/python`（跨平台不可共用，需各自重建）。
 
 ---

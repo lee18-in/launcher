@@ -5,10 +5,10 @@
 ## A. 目前狀態(每次交接必更新)
 
 - 目前階段: **[build]** 建置階段
-- 最後更新: 2026-12-03 14:44 / 當時階段: build
+- 最後更新: 2026-12-03 14:52 / 當時階段: build
 - 交接基準 commit: 9be0628 [maintain] 依 §2.1 記錄使用者簽結並更新交接基準
 - 進行中任務: 修復 Windows 批次檔相容性，支援多語言啟動
-- 阻塞點: Python 虛擬環境跨平台檢查還沒做；2026-11-23 17:00 待審（基準 `9be0628..f06eec4`）補建 `COMPONENT_MAP.md` 於 2026-12-03 14:44 審閱**不通過**（入口檔優先級與 `run.cmd` 不符），待 user 裁示修法。
+- 阻塞點: Python 虛擬環境跨平台檢查還沒做；待審（基準 `9be0628..HEAD`）：11-23 補建 `COMPONENT_MAP.md`＋12-03 14:52 依 1A 修文件。
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 草稿 | 已定案)
 
 ### B1. 架構決策(已定案後鎖定,建置/維運階段不得改)
@@ -40,6 +40,13 @@
 - [ ] 快捷鍵/快速訪問（例如 `launcher project-name` 直接跳過菜單）
 
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
+
+### 2026-12-03 14:52 [build] Claude Code
+
+- 完成了什麼: 依 user 裁示 1A 改文件照 `run.cmd` 實寫：`COMPONENT_MAP.md` 入口檔改「`main.py`→`mani.py`→單檔 自動執行，`app.py` 只置頂不自動」＋選單排序；`README.md` 功能特性、選單範例、優先級與自動執行段同步。`run.cmd` 未動。
+- 驗證方式: `grep -n 'app.py\|mani.py'` 對照 `run.cmd` Bash 117–120、Batch 209–216 行。未實跑 `run.cmd`。
+- 下一個 agent 該做什麼: 本次改動需要審閱：`git diff 9be0628..HEAD -- COMPONENT_MAP.md README.md` 核文件與 `run.cmd` 行為一致、無殘留「app.py 自動」敘述（修正者即本 session，禁自審）。 等待 new session（或 /clear 清空 context，建議換模型）審閱。
+- 地雷警告: 無。
 
 ### 2026-12-03 14:44 [build] Claude Code
 

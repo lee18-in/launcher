@@ -14,7 +14,7 @@ A cross-platform Python project launcher that supports Windows, Linux, and macOS
 - ✅ **一個檔案，全平台支援** — 單一 `run.cmd` 同時相容 Windows Batch、Bash (Linux/macOS)
 - ✅ **自動掃描虛擬環境** — 智能偵測 `.venv` 或 `venv` 資料夾
 - ✅ **互動式選單** — 逐步引導選擇專案和執行檔案
-- ✅ **優先級排序** — `main.py` > `app.py` > `mani.py` > 其他 `.py` 檔案
+- ✅ **入口檔自動執行** — 有 `main.py`（或 `mani.py`）直接執行；否則選單中 `app.py` 置頂
 - ✅ **單檔自動執行** — 只有一個 Python 檔案時直接運行
 
 ## 🚀 快速開始 / Quick Start
@@ -75,13 +75,13 @@ Choose:
 
 ### 第二步：選擇執行檔案 / Step 2: Select Python File
 
-根據檔案優先級自動排序，或提供選單讓你選擇：
+有 `main.py`／`mani.py` 或只有一個 `.py` 時直接執行；否則顯示選單（`app.py` 置頂）：
 
 ```
 Select Python file:
-  1) main.py
-  2) app.py
-  3) other_script.py
+  1) app.py
+  2) other_script.py
+  3) tool.py
   0) Exit
 Choose:
 ```
@@ -105,17 +105,18 @@ Running: /path/to/project/.venv/bin/python main.py
 
 ### Python 檔案優先級 / Python File Priority
 
-選擇要執行的 Python 檔案時，優先級依序為：
+自動執行判斷順序：
 
-1. **main.py** — 優先顯示 (自動選擇)
-2. **app.py** — 次優先 (自動選擇)
-3. **mani.py** — 第三優先 (自動選擇)
-4. 其他 `.py` 檔案 — 按字母順序排列
+1. **main.py** — 存在即自動執行
+2. **mani.py** — 無 `main.py` 時，存在即自動執行
+3. 專案只有 **一個** `.py` — 直接執行
+
+選單排序：`app.py` 置頂，其餘 `.py`依目錄列舉順序。`app.py` 只置頂，**不**自動執行。
 
 ### 自動執行邏輯 / Auto-run Logic
 
 - 如果專案只有 **一個** Python 檔案 → 直接執行，不顯示選單
-- 如果存在 `main.py` / `app.py` / `mani.py` 之一 → 自動選擇並執行
+- 如果存在 `main.py` 或 `mani.py` → 自動選擇並執行（`main.py` 優先；`app.py` 不自動執行）
 - 其他情況 → 顯示選單讓使用者選擇
 
 ## 🛠️ 設置虛擬環境 / Setup Virtual Environment
