@@ -2,10 +2,12 @@
 
 > - **Language and Encoding Standards**: All system files, code annotations, memory files (`LLM_MEMORY.md`), and handover logs for this project are uniformly encoded in **UTF-8** and **Traditional Chinese** by default.
 
+層級: L3 工作記憶（規則見 AGENTS.md）
+
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: **[build]** 建置階段
-- 最後更新: 2026-12-17 11:04 / 當時階段: build
+- 目前階段: plan（user 2026-12-21 一次授權切 plan 遷移 v22，完成後切回 build；前 build）
+- 最後更新: 2026-12-21 09:55 / 當時階段: plan
 - 交接基準 commit: 78ac838 [build] 依 user 裁示 1A 修正入口檔自動執行文件以符合 run.cmd
 - 進行中任務: 修復 Windows 批次檔相容性，支援多語言啟動
 - 阻塞點: Python 虛擬環境跨平台檢查還沒做（待審已於 2026-12-03 15:05 審結）。
@@ -25,21 +27,16 @@
 - [ ] 驗證 run.cmd 在 Windows/Linux/macOS 上的 polyglot 執行正確性
 - [ ] 若遇到新的 polyglot bug，補充到 README 〈已知踩過的坑〉
 
-### B3. 中期目標(本月)
-
-- [ ] 實作 HTML 靜態網站啟動（偵測 `index.html`，用系統瀏覽器打開）
-- [ ] Node.js 專案支援（偵測 `package.json`，執行 `npm start` / `yarn start`）
-- [ ] 統一菜單界面，支援所有已實作的專案類型
-
-### B4. 長期目標
-
-- [ ] 第二階段：Go / Rust / PHP / Vue/React 支援（標準化檢測與啟動邏輯）
-- [ ] 第三階段：Java / C++/C / Docker 支援（需更複雜的環境管理）
-- [ ] 設定檔系統（`.launcher.config` 或每個專案自訂啟動方式）
-- [ ] 智慧快取機制（加速已掃描的專案列表）
-- [ ] 快捷鍵/快速訪問（例如 `launcher project-name` 直接跳過菜單）
+<!-- 中／長期目標屬 L1，見同 dir COMPONENT_MAP.md〈專案根本法〉 -->
 
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
+
+### 2026-12-21 09:55 [plan] Claude Code (Opus 5.5) 雲端
+
+- 完成了什麼: user 12-21 授權 v22 遷移；依 D42 整份覆蓋 Online v21→v22（舊版留存 Git hash `3c0e58a`）；補配套 0 檔；守原交接基準。
+- 驗證方式: ①③ finalize 已驗；②完成（原§2 已定案決策與不可破壞地雷→L1 核心決策；§1 結構偵測契約→L2；六十秒留首）；④完成（已核§2 地雷1～4：2 Windows cmd LF＋非ASCII、3 goto 內禁 call 標 #職人候選；4…）；AGENTS.md 與 bundled v22 逐 byte 一致（16,234 B）。
+- 下一個 agent 該做什麼: 本次改動需要審閱：`git diff 78ac838..HEAD` 核對 Online v22 條文一致且 A 區進行中任務未改寫。等待 new session（或 `/clear` 清空 context，建議換模型）審閱。
+- 地雷警告: 禁自審；未經 user 明示不 push；配套警告 無；hooksPath 保留。
 
 ### 2026-12-17 11:04 [build] Claude Code (Opus 5.5)
 
