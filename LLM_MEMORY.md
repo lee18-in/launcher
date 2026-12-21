@@ -6,8 +6,8 @@
 
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: plan（user 2026-12-21「切 plan 改」：L1 `#職人候選` 改指路，完成後切回 build）
-- 最後更新: 2026-12-21 12:14 / 當時階段: plan
+- 目前階段: build（user 2026-12-21 一次授權：v22 遷移完成後切回原階段；12-21「切 plan 改」指路後切回）
+- 最後更新: 2026-12-21 12:14 / 當時階段: build
 - 交接基準 commit: 78ac838 [build] 依 user 裁示 1A 修正入口檔自動執行文件以符合 run.cmd
 - 進行中任務: 修復 Windows 批次檔相容性，支援多語言啟動
 - 阻塞點: 12-21 12:14 L1 `#職人候選`→指路 CR-WIN-006、CR-WIN-007（母倉 crafts 收錄）。本次改動需要審閱：`git diff 2da4ccb..HEAD -- COMPONENT_MAP.md LLM_MEMORY.md`；等待 new session 審閱；Python 虛擬環境跨平台檢查還沒做（待審已於 2026-12-03 15:05 審結）。
