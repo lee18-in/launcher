@@ -16,6 +16,7 @@
 ## 專案根本法（L1；僅 `[plan]` 可刪改）
 
 <!-- LOCKED:START -->
+
 ### 最終目標
 
 - （待 user 定案）
@@ -40,8 +41,8 @@
 
 ### 核心決策與否決
 
-1. **維持單檔 Polyglot `run.cmd`**（B1 #1）：跨平台不拆雙檔，支援順序為 Python → HTML → Node.js → 其他（B1 #3）。
-2. **🚨 Windows `cmd.exe` LF＋非 ASCII 跳轉崩潰（B1 #2）** #職人候選：`run.cmd` 必須為 LF（否則 Bash heredoc `::WINDOWS_BLOCK` 比對失敗）；但在 LF 檔案下，Bash 區塊一旦出現中文或非 ASCII 字元，`cmd.exe` 解析 `goto :windows_start` 會算錯位置直接把 Bash 當 Batch 執行。解法：**`:windows_start` 之前嚴守純 ASCII**，`:windows_start` 之後的 Windows 區塊不限。
+1. **維持單檔 Polyglot `run.cmd`**：跨平台不拆雙檔，支援順序為 Python → HTML → Node.js → 其他。
+2. **🚨 Windows `cmd.exe` LF＋非 ASCII 跳轉崩潰** #職人候選：`run.cmd` 必須為 LF（否則 Bash heredoc `::WINDOWS_BLOCK` 比對失敗）；但在 LF 檔案下，Bash 區塊一旦出現中文或非 ASCII 字元，`cmd.exe` 解析 `goto :windows_start` 會算錯位置直接把 Bash 當 Batch 執行。解法：**`:windows_start` 之前嚴守純 ASCII**，`:windows_start` 之後的 Windows 區塊不限。
 3. **🚨 Windows `cmd.exe` `goto` 迴圈內禁 `call :label`** #職人候選：在會被 `goto` 往回重入的區段（如 `:project_menu`）內的 `for`/`if` 區塊若呼叫 `call :子標籤`，`cmd.exe` 會報「找不到指定的批次標籤」；一律改以 inline 邏輯實作（已移除 `:add_file`／`:add_file_if_exists`）。
 4. **`core.hooksPath` 屬本機設定**：新 clone 或換機後須依 `AGENTS.md` §0 自檢確認 `core.hooksPath=scripts/hooks`。
 

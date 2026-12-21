@@ -6,20 +6,18 @@
 
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: build（user 2026-12-21 一次授權：v22 遷移完成後切回原階段）
-- 最後更新: 2026-12-21 09:55 / 當時階段: build
+- 目前階段: plan（user 2026-12-21 一次授權：v22 記憶分層搬移，完成後切回 build）
+- 最後更新: 2026-12-21 10:11 / 當時階段: plan
 - 交接基準 commit: 78ac838 [build] 依 user 裁示 1A 修正入口檔自動執行文件以符合 run.cmd
 - 進行中任務: 修復 Windows 批次檔相容性，支援多語言啟動
 - 阻塞點: Python 虛擬環境跨平台檢查還沒做（待審已於 2026-12-03 15:05 審結）。
+
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 草稿 | 已定案)
 
-### B1. 架構決策(已定案後鎖定,建置/維運階段不得改)
+### B1. 架構決策草稿(定案後移至 COMPONENT_MAP.md L1)
 
 | # | 決策 | 理由 | 狀態 |
 |---|------|------|------|
-| 1 | 維持 Polyglot Batch/Bash 單檔 `run.cmd` | 跨平台無需複製或切換，用戶體驗最簡單 | 已定案 |
-| 2 | LF 換行 + Bash 區塊 ASCII-only | Windows cmd.exe parser bug 規避（見 README ⚠️） | 已定案 |
-| 3 | 多語言支援分階段推進（Python → HTML → Node.js → 其他） | 複雜度遞增，先驗證再擴展 | 已定案 |
 
 ### B2. 短期目標(本週)
 
@@ -94,10 +92,8 @@
 - 下一個 agent 該做什麼: 本次改動需要審閱：核對 `COMPONENT_MAP.md` 完整收錄 Polyglot 契約與兩項 `cmd.exe` 地雷。等待 `new session` 審閱。
 - 地雷警告: 接手自檢原 `core.hooksPath` 空，已設 `scripts/hooks` 並 `chmod +x`；僅本地提交未 `push`。
 
-## D. 已封存結論(自〈交接日誌〉搬入,唯讀)
+## D. 已封存結論(自〈交接日誌〉壓縮搬入,唯讀)
 
 - 2026-07-05～11-18 19:39（均已簽結，契約與 `cmd.exe` 地雷已收錄 `COMPONENT_MAP.md`）：導入 Playbook v2（搬出 README 規劃、裝 Git Hook）→v9（`e9d936b`，補 `.gitattributes` LF、啟用 `core.hooksPath`、遷移交接基準）→v10→v11（`8155628`）→v12（`22ec5bb`）→v13（`21fa02a`，11-18 19:39 使用者簽結）。
 
-## E. 專案技術脈絡
-
-（已於 2026-11-23 依 AGENTS.md §5 移入 [COMPONENT_MAP.md](COMPONENT_MAP.md)）
+<!-- 專案技術脈絡（建置指令、測試指令、程式碼慣例）自 v10 起一律記載於同目錄的 COMPONENT_MAP.md（見 AGENTS.md §0）。 -->
