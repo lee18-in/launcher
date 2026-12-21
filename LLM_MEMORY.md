@@ -6,8 +6,8 @@
 
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: plan（user 2026-12-21「切 plan」：填 L1 職人主題，完成後切回 build）
-- 最後更新: 2026-12-21 12:32 / 當時階段: plan
+- 目前階段: build（user 2026-12-21 一次授權：v22 遷移完成後切回原階段；12-21「切 plan 改」指路後切回）
+- 最後更新: 2026-12-21 12:32 / 當時階段: build
 - 交接基準 commit: 5505818 [build] 改指路完切回 build
 - 進行中任務: 修復 Windows 批次檔相容性，支援多語言啟動
 - 阻塞點: 12-21 12:32 L1〈本專案相關職人主題〉填 windows-gitbash（user 12-21 裁 1A）。本次改動需要審閱：`git diff 113d264..HEAD -- COMPONENT_MAP.md LLM_MEMORY.md`；等待 new session 審閱；Python 虛擬環境跨平台檢查還沒做（待審已於 2026-12-03 15:05 審結）。
